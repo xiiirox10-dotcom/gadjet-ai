@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Devis - GADGET AI</title>
+<style>
+body{background:#17122b;color:#fff;font-family:sans-serif;max-width:600px;margin:auto;padding:16px}
+input,select,textarea,button{width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:8px;border:0;font:inherit}
+button{background:#b58cff;font-weight:bold}
+pre{white-space:pre-wrap;background:#2a2147;padding:12px;border-radius:8px}
+</style>
+<h1>Créer un devis</h1>
+<select id="trade"><option>Plombier</option><option>Peintre</option><option>Électricien</option><option>Maçon</option></select>
+<textarea id="job" rows="5" maxlength="1500" placeholder="Décrivez le chantier (surface, travaux, heures prévues)"></textarea>
+<input id="rate" maxlength="40" placeholder="Tarif horaire, ex. : 45 € HT">
+<textarea id="materials" rows="3" maxlength="500" placeholder="Matériaux, quantités et prix"></textarea>
+<button id="go">Générer le devis</button>
+<pre id="out">Le devis apparaîtra ici.</pre>
+<p>Relisez toujours le devis, les calculs et les mentions obligatoires avant de l'envoyer.</p>
+<script>
+const $=id=>document.getElementById(id);
+$("go").onclick=async()=>{
+  $("go").disabled=true;
+  $("out").textContent="Rédaction en cours (parfois 1 minute)...";
+  try{
+    const r=await fetch("https://gadget-ai-api.onrender.com/api/devis",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({trade:$("trade").value,job:$("job").value,rate:$("rate").value,materials:$("materials").value})});
+    const d=await r.json();
+    $("out").textContent=d.reply||"Erreur "+r.status+" : "+d.error;
+  }catch(e){$("out").textContent="Le serveur ne répond pas, réessayez.";}
+  $("go").disabled=false;
+};
+</script>
+</html>
