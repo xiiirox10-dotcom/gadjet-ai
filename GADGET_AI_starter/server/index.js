@@ -5,7 +5,9 @@ dotenv.config();
 const app=express();
 app.use(cors({origin:process.env.ALLOWED_ORIGIN||true}));
 app.use(express.json({limit:"20kb"}));
-const key=process.env.OPENAI_API_KEY;
+const key=process.env.GROQ_API_KEY;
+let count=0;
+setInterval(()=>{count=0},60000);
 app.post("/api/chat",async(req,res)=>{
   try{
     const message=String(req.body?.message||"").trim();
@@ -13,20 +15,23 @@ app.post("/api/chat",async(req,res)=>{
     if(!message)return res.status(400).json({error:"Message required"});
     if(message.length>2000)return res.status(413).json({error:"Message too long"});
     if(!key)return res.status(503).json({error:"AI provider is not configured"});
-    const upstream=await fetch("https://api.openai.com/v1/responses",{
+    if(++count>10)return res.status(429).json({error:"Too many requests, wait a minute"});
+    const upstream=await fetch("https://api.groq.com/openai/v1/chat/completions",{
       method:"POST",
       headers:{"Authorization":`Bearer ${key}`,"Content-Type":"application/json"},
       body:JSON.stringify({
-        model:process.env.OPENAI_MODEL||"gpt-4.1-mini",
-        instructions:`You are GADGET AI, a practical and honest assistant. Reply in ${language}. Help with business ideas, writing, content planning and basic calculations. Never promise income or guaranteed results. Be clear about uncertainty and legal/ethical constraints. Do not claim to have performed actions you have not performed.`,
-        input:message,
-        max_output_tokens:700
+        model:process.env.GROQ_MODEL||"openai/gpt-oss-120b",
+        messages:[
+          {role:"system",content:`You are GADGET AI, a practical and honest assistant. Reply in ${language}. Help with business ideas, writing, content planning and basic calculations. Never promise earnings.`},
+          {role:"user",content:message}
+        ],
+        reasoning_effort:"low",
+                max_completion_tokens:1000
       })
     });
     const data=await upstream.json();
-    if(!upstream.ok)return res.status(upstream.status).json({error:"AI provider request failed"});
-    const reply=data.output?.flatMap(item=>item.content||[]).filter(part=>part.type==="output_text").map(part=>part.text).join("\n")||"No response returned.";
-    res.json({reply});
+    if(!upstream.ok){console.error("Groq:",upstream.status,data.error?.message);return res.status(upstream.status).json({error:"AI provider request failed"});}
+    res.json({reply:data.choices?.[0]?.message?.content||"No response returned."});
   }catch(err){console.error("Chat error:",err.message);res.status(500).json({error:"Internal server error"});}
 });
 app.get("/health",(_,res)=>res.json({ok:true,service:"GADGET AI API"}));
