@@ -1,0 +1,17 @@
+{
+  "name": "GADGET AI",
+  "short_name": "GADGET AI",
+  "description": "Your AI. Your Business. Your Future.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090711",
+  "theme_color": "#090711",
+  "icons": [
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

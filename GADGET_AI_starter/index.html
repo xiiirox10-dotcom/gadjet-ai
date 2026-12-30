@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090711" />
+  <meta name="description" content="GADGET AI — votre assistant intelligent pour créer, vendre et développer vos projets." />
+  <title>GADGET AI — Your AI. Your Business.</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="GADGET AI accueil">
+      <span class="brand-mark">G<span>✦</span></span><span>GADGET<span class="brand-ai"> AI</span></span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="#tools" data-i18n="navTools">Outils</a>
+      <a href="#pricing" data-i18n="navPricing">Tarifs</a>
+      <a href="#how" data-i18n="navHow">Comment ça marche</a>
+    </nav>
+    <div class="top-actions">
+      <button id="langToggle" class="lang-toggle" aria-label="Switch language">EN</button>
+      <a class="button button-small button-ghost" href="#assistant" data-i18n="navTry">Essayer</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">L'IA qui transforme vos idées en actions</span></div>
+      <h1 data-i18n-html="heroTitle">Votre prochain projet<br><span>commence ici.</span></h1>
+      <p class="hero-copy" data-i18n="heroCopy">Créez du contenu, explorez des idées de business et avancez plus vite avec un assistant IA conçu pour passer à l'action.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#assistant"><span data-i18n="startFree">Commencer gratuitement</span><span>↗</span></a>
+        <a class="button button-ghost" href="#tools" data-i18n="discover">Découvrir les outils</a>
+      </div>
+      <div class="trust-row"><span>✦</span><span data-i18n="noCard">Aucune carte bancaire requise pour la démo</span><span class="trust-dot"></span><span data-i18n="bilingual">Français / English</span></div>
+      <div class="hero-orbit"><div class="orbit-ring ring-a"></div><div class="orbit-ring ring-b"></div><div class="orbit-core"><span>G</span><small>AI</small></div><i class="orbit-node node-a">✧</i><i class="orbit-node node-b">✦</i><i class="orbit-node node-c">⌘</i></div>
+    </section>
+
+    <section class="stats-strip">
+      <div><strong>01</strong><span data-i18n="statOne">Un espace pour vos idées</span></div>
+      <div><strong>24/7</strong><span data-i18n="statTwo">Disponible à tout moment</span></div>
+      <div><strong>FR / EN</strong><span data-i18n="statThree">Une expérience bilingue</span></div>
+    </section>
+
+    <section class="section" id="tools">
+      <div class="section-heading"><div><div class="eyebrow">GADGET AI STUDIO</div><h2 data-i18n="toolsTitle">Tout commence par une idée.</h2></div><p data-i18n="toolsCopy">Des outils simples pour transformer vos objectifs en prochaines étapes concrètes.</p></div>
+      <div class="tool-grid">
+        <button class="tool-card" data-prompt="Aide-moi à trouver une idée de business en ligne avec un budget de départ de 0 €. Donne-moi un plan réaliste en 5 étapes."><span class="tool-icon">↗</span><span class="tool-tag">01 / BUSINESS</span><strong data-i18n="tool1Title">Idées de business</strong><small data-i18n="tool1Copy">Explorez des pistes adaptées à vos moyens.</small><span class="card-arrow">↗</span></button>
+        <button class="tool-card" data-prompt="Rédige une annonce commerciale convaincante pour un produit. Commence par me demander le produit si nécessaire."><span class="tool-icon">✎</span><span class="tool-tag">02 / COPYWRITING</span><strong data-i18n="tool2Title">Textes qui vendent</strong><small data-i18n="tool2Copy">Annonces, descriptions et messages clients.</small><span class="card-arrow">↗</span></button>
+        <button class="tool-card" data-prompt="Crée un script TikTok de 30 secondes avec une accroche forte, des scènes et un appel à l'action."><span class="tool-icon">▷</span><span class="tool-tag">03 / SOCIAL</span><strong data-i18n="tool3Title">Contenu social</strong><small data-i18n="tool3Copy">Scripts TikTok et publications Instagram.</small><span class="card-arrow">↗</span></button>
+        <button class="tool-card" data-prompt="Aide-moi à calculer la rentabilité d'un produit. Explique les coûts, la marge et le prix de vente."><span class="tool-icon">％</span><span class="tool-tag">04 / ANALYSE</span><strong data-i18n="tool4Title">Calcul de rentabilité</strong><small data-i18n="tool4Copy">Comprenez vos coûts, marges et prix.</small><span class="card-arrow">↗</span></button>
+      </div>
+    </section>
+
+    <section class="assistant-section" id="assistant">
+      <div class="assistant-intro"><div class="eyebrow"><span class="pulse"></span> GADGET AI ASSISTANT</div><h2 data-i18n="assistantTitle">Une question.<br><span>Un plan pour avancer.</span></h2><p data-i18n="assistantCopy">Décrivez votre objectif. GADGET AI vous aide à structurer la suite.</p><div class="demo-note"><span>✦</span><span data-i18n="demoNote">Mode aperçu activé : les réponses de démonstration sont générées localement. Connectez un fournisseur IA pour des réponses réelles.</span></div></div>
+      <div class="chat-shell">
+        <div class="chat-head"><div class="chat-avatar">G✦</div><div><strong>GADGET AI</strong><small><span class="online-dot"></span><span data-i18n="ready">Prêt à vous aider</span></small></div><button id="clearChat" class="icon-button" title="Effacer la conversation" aria-label="Effacer la conversation">↺</button></div>
+        <div id="chatMessages" class="chat-messages" aria-live="polite">
+          <div class="message assistant-message"><div class="mini-avatar">G</div><div class="bubble"><span data-i18n="welcome">Bonjour ! Je suis GADGET AI. Parlez-moi de votre projet et je vous aiderai à trouver les prochaines étapes.</span></div></div>
+        </div>
+        <div class="suggestions"><button data-suggestion="Donne-moi 3 idées de business en ligne sans stock.">3 idées de business</button><button data-suggestion="Écris une bio Instagram pour ma boutique.">Bio Instagram</button><button data-suggestion="Crée un script TikTok pour présenter un produit.">Script TikTok</button></div>
+        <form id="chatForm" class="chat-form"><textarea id="userInput" rows="1" maxlength="2000" placeholder="Écrivez votre message..." aria-label="Votre message"></textarea><button class="send-button" type="submit" aria-label="Envoyer">➤</button></form>
+        <div class="chat-foot"><span data-i18n="chatFoot">GADGET AI peut faire des erreurs. Vérifiez les informations importantes.</span><span id="charCount">0 / 2000</span></div>
+      </div>
+    </section>
+
+    <section class="section pricing-section" id="pricing">
+      <div class="section-heading centered"><div><div class="eyebrow">SIMPLE & FLEXIBLE</div><h2 data-i18n="pricingTitle">Choisissez votre rythme.</h2></div><p data-i18n="pricingCopy">Commencez gratuitement. Passez à une formule supérieure quand vous en avez besoin.</p></div>
+      <div class="pricing-grid">
+        <article class="price-card"><div class="plan-name">FREE</div><div class="price">0 €<small data-i18n="perMonth">/ mois</small></div><p data-i18n="freeDesc">Pour découvrir GADGET AI.</p><ul><li data-i18n="free1">5 demandes par jour (démo)</li><li data-i18n="free2">Outils de création essentiels</li><li data-i18n="free3">Interface bilingue</li></ul><a href="#assistant" class="button button-ghost full" data-i18n="chooseFree">Essayer gratuitement</a></article>
+        <article class="price-card featured"><div class="popular" data-i18n="popular">POPULAIRE</div><div class="plan-name">STARTER</div><div class="price">7,99 €<small data-i18n="perMonth">/ mois</small></div><p data-i18n="starterDesc">Pour passer à la vitesse supérieure.</p><ul><li data-i18n="starter1">Quota étendu à définir</li><li data-i18n="starter2">Historique des conversations</li><li data-i18n="starter3">Accès prioritaire aux outils</li></ul><button class="button button-primary full" data-plan="Starter" data-i18n="soon">Bientôt disponible</button></article>
+        <article class="price-card"><div class="plan-name">PREMIUM</div><div class="price">14,99 €<small data-i18n="perMonth">/ mois</small></div><p data-i18n="premiumDesc">Pour les utilisateurs intensifs.</p><ul><li data-i18n="premium1">Quota supérieur à définir</li><li data-i18n="premium2">Outils avancés à venir</li><li data-i18n="premium3">Support prioritaire</li></ul><button class="button button-ghost full" data-plan="Premium" data-i18n="soon">Bientôt disponible</button></article>
+      </div>
+      <p class="pricing-disclaimer" data-i18n="pricingDisclaimer">Tarifs indicatifs. Les paiements et abonnements ne sont pas encore activés dans cette version.</p>
+    </section>
+
+    <section class="final-cta" id="how"><div class="eyebrow">YOUR AI. YOUR BUSINESS. YOUR FUTURE.</div><h2 data-i18n="ctaTitle">Vos idées méritent<br>de devenir réelles.</h2><a href="#assistant" class="button button-primary"><span data-i18n="tryAssistant">Parler à GADGET AI</span> ↗</a></section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">G<span>✦</span></span><span>GADGET<span class="brand-ai"> AI</span></span></a><span>© <span id="year"></span> GADGET AI. <span data-i18n="rights">Tous droits réservés.</span></span><span class="footer-links"><a href="mailto:contact@gadgetai.example" data-i18n="contact">Contact</a><a href="#" data-i18n="privacy">Confidentialité (à compléter)</a></span></footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
