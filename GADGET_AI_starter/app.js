@@ -45,7 +45,7 @@ async function sendMessage(text){
  const q=text.trim();if(!q){toast(translations[lang].empty);return}
  if(q.length>2000){toast(translations[lang].tooLong);return}
  addMessage(q,"user");$("#userInput").value="";$("#charCount").textContent="0 / 2000";
- const endpoint=window.GADGET_AI_CONFIG?.apiEndpoint;
+ const endpoint=window.GADGET_AI_CONFIG?.apiEndpoint||"https://gadget-ai-api.onrender.com/api/chat";
  if(endpoint){
   try{const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q,language:lang})});if(!r.ok)throw new Error("API error");const data=await r.json();addMessage(data.reply||"No response.");return}catch(e){addMessage((lang==="fr"?"La connexion IA a échoué. Voici une réponse de démonstration :\n\n":"AI connection failed. Here is a demo response:\n\n")+demoAnswer(q));return}
  }
