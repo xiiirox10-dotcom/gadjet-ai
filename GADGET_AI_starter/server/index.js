@@ -22,7 +22,7 @@ app.post("/api/chat",async(req,res)=>{
       body:JSON.stringify({
         model:process.env.GROQ_MODEL||"openai/gpt-oss-120b",
         messages:[
-          {role:"system",content:`You are GADGET AI, a practical and honest assistant. Reply in ${language}. Help with business ideas, writing, content planning and basic calculations. Never promise earnings.`},
+          {role:"system",content:`You are GADGET AI, a practical and honest assistant. Reply in ${language}. Help with business ideas, writing, content planning and basic calculations. Never promise earnings. Write short plain text only: no Markdown, no tables, no HTML, no asterisks. Use simple numbered lines.`},
           {role:"user",content:message}
         ],
         reasoning_effort:"low",
